@@ -32,59 +32,31 @@ window.SITE = {
   // Public repositories only. Descriptions come from each repository's README.
   projects: [
     {
-      // Keep to approach, steps, conclusions and report figures; never show the algorithm itself
-      // (objective, formulas, hyperparameters). Don't mention patent status until it is confirmed.
+      // Keep to a general overview: workflow and one result figure, no method details.
       id: 'plmm',
       featured: true,
       kicker: { en: 'Main research', zh: '主要研究' },
       title: { en: 'Probabilistic Hyperspectral Unmixing of Tropical Tree Species', zh: '热带树种的概率高光谱解混' },
       meta: { en: 'Graduate research · Columbia University · Feb 2025 – Aug 2026 · Advisor: Dr. Conrad M. Albrecht', zh: '研究生科研 · 哥伦比亚大学 · 2025.02 – 2026.08 · 导师：Dr. Conrad M. Albrecht' },
       desc: {
-        en: 'Estimating which tropical tree species make up a mixed hyperspectral pixel, and in what proportions, by treating each species’ spectrum as a distribution rather than a single fixed curve.',
-        zh: '把每个树种的光谱看作一个分布而非一条固定曲线，估算混合高光谱像元中有哪些热带树种、各占多少。',
+        en: 'Estimating which tropical tree species make up a mixed hyperspectral pixel, and in what proportions, together with the uncertainty of each estimate.',
+        zh: '估算混合高光谱像元中有哪些热带树种、各占多少，并给出每个估计的不确定性。',
       },
-      tags: ['Hyperspectral', 'Spectral unmixing', 'Uncertainty', 'EnMAP', 'NumPy'],
+      tags: ['Hyperspectral', 'Spectral unmixing', 'Uncertainty', 'EnMAP'],
       poster: 'plmm-workflow.jpg',
       contain: true,
       // Shown only on project.html?id=plmm.
       detail: {
         intro: {
-          en: 'A single hyperspectral pixel often mixes several tree species. Rather than describing each species by one fixed spectrum, the model treats every species as a distribution — a mean spectrum plus wavelength-wise variability — and estimates the fraction of each species in a mixed pixel.',
-          zh: '一个高光谱像元里往往混有多个树种。模型不再用一条固定光谱代表某个树种，而是把每个树种看作一个分布（平均光谱加逐波长变异），据此估算混合像元中各树种所占的比例。',
+          en: 'A single hyperspectral pixel often mixes several tree species. This work estimates the fraction of each species in a mixed pixel, along with the uncertainty of each estimate, and tests it from synthetic spectra up to real leaf spectra from 72 tropical tree species.',
+          zh: '一个高光谱像元里往往混有多个树种。这项工作估算混合像元中各树种所占的比例及其不确定性，并从合成光谱一直验证到 72 个热带树种的真实叶片光谱。',
         },
-        steps: [
-          { en: 'Build a spectral library of 72 tropical tree species from Puerto Rico leaf measurements, describing each species by a mean spectrum and its variability.', zh: '基于波多黎各叶片测量构建 72 个热带树种的光谱库，每个树种用平均光谱及其变异描述。' },
-          { en: 'Mix species at known proportions, recover the proportions with the algorithm, and score the result by abundance error.', zh: '按已知比例混合树种，用算法反演比例，并以丰度误差评估结果。' },
-          { en: 'Validate progressively: synthetic spectra of increasing complexity, closely overlapping and sparse mixtures, then real leaf spectra.', zh: '逐级验证：从复杂度递增的合成光谱、高度重叠和稀疏混合，到真实叶片光谱。' },
-          { en: 'Run controlled experiments that vary spectral similarity and measurement uncertainty one at a time.', zh: '开展控制变量实验，分别改变光谱相似度和测量不确定性。' },
-          { en: 'Unmix all 2,556 species pairs in the library to map where unmixing succeeds or fails.', zh: '对光谱库中全部 2,556 个树种对进行解混，刻画成功与失败的边界。' },
-        ],
-        findings: [
-          { en: 'Accounting for within-species variability makes abundance estimation more robust than fixed-spectrum approaches, and absent species are suppressed without prior knowledge.', zh: '考虑种内变异使丰度估计比固定光谱方法更稳健，并能在无先验的情况下抑制实际不存在的树种。' },
-          { en: 'Spectral separability shows a threshold effect: below it, unmixing error rises sharply; the noisier the data, the more separability is needed.', zh: '光谱可分性存在阈值效应：低于阈值时误差急剧上升，数据噪声越大所需的可分性越高。' },
-          { en: 'Measurement uncertainty and similarity interact rather than add: uncertainty is most damaging when species already look alike.', zh: '测量不确定性与相似度是交互而非简单叠加：物种本就相似时，不确定性的破坏最大。' },
-          { en: 'Most species pairs in the real library are highly similar, so even moderate uncertainty can push error past acceptable levels — pointing to which wavelength regions best distinguish species as the next question.', zh: '真实光谱库中多数树种对高度相似，中等不确定性就可能使误差超出可接受范围；下一步关注哪些波段最能区分树种。' },
-        ],
         figures: [
           {
             src: 'plmm-real-leaf.jpg',
             caption: {
-              en: 'Unmixing real leaf spectra. Left: three tropical species mixed at known proportions (0.50 / 0.30 / 0.20). Right: recovered abundances 0.497 / 0.303 / 0.200, abundance RMSE 0.0023.',
-              zh: '真实叶片光谱解混。左：三个热带树种按已知比例（0.50 / 0.30 / 0.20）混合；右：反演丰度为 0.497 / 0.303 / 0.200，丰度 RMSE 0.0023。',
-            },
-          },
-          {
-            src: 'plmm-difficulty.jpg',
-            caption: {
-              en: 'Controlled experiments. Left: spectral similarity varies at fixed noise. Right: measurement uncertainty varies at fixed spectral shapes.',
-              zh: '控制变量实验。左：固定噪声、改变光谱相似度；右：固定光谱形状、改变测量不确定性。',
-            },
-          },
-          {
-            src: 'plmm-all-pairs.jpg',
-            caption: {
-              en: 'Unmixing error for all 2,556 species pairs against spectral separability and measurement uncertainty.',
-              zh: '全部 2,556 个树种对的解混误差，与光谱可分性和测量不确定性的关系。',
+              en: 'Unmixing real leaf spectra from three tropical species mixed at known proportions: the recovered proportions closely match the true ones.',
+              zh: '三个热带树种的真实叶片光谱按已知比例混合后解混：反演比例与真实比例非常接近。',
             },
           },
         ],
@@ -190,8 +162,8 @@ window.SITE = {
       role: { en: 'Graduate research · Columbia University · Advisor: Dr. Conrad M. Albrecht', zh: '研究生科研 · 哥伦比亚大学 · 导师：Dr. Conrad M. Albrecht' },
       date: { en: 'Feb 2025 – Aug 2026', zh: '2025.02 – 2026.08' },
       text: {
-        en: 'Probabilistic linear mixing with wavelength-wise Gaussian endmembers (NumPy); 72-species tropical tree library and EnMAP crown spectra; across all 2,556 species pairs, spectral separability and measurement uncertainty jointly determine reliability. Extended to roof materials: added SWIR bands reduced recovery error, while MESMA kept lower mean error.',
-        zh: '用逐波长高斯分布表示端元的概率线性混合模型（NumPy）；72 个热带树种光谱库与 EnMAP 树冠光谱；在全部 2,556 个树种对上，光谱可分性和测量不确定性共同决定解混是否可靠。延伸到屋顶材料：加入 SWIR 降低了恢复误差，MESMA 平均误差仍更低。',
+        en: 'Uncertainty-aware unmixing of tropical tree species from hyperspectral data; 72-species leaf spectral library and EnMAP crown spectra; tested on all 2,556 species pairs.',
+        zh: '考虑不确定性的热带树种高光谱解混；72 个树种的叶片光谱库与 EnMAP 树冠光谱；在全部 2,556 个树种对上做了测试。',
       },
     },
     {

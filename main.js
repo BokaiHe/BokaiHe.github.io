@@ -191,6 +191,8 @@ function renderDetail(t) {
   const p = SITE.projects.find((x) => x.id === id && x.detail);
   const main = document.getElementById('detail');
   if (!p) {
+    // Old links (e.g. the removed ?id=plmm page) land on the project list instead.
+    location.replace('./#projects');
     main.replaceChildren(el('p', { text: t.notFound }), el('a', { href: './#projects', text: '← ' + t.back }));
     return;
   }
@@ -198,7 +200,7 @@ function renderDetail(t) {
   const d = p.detail;
   const section = (label, list) => el('section', { class: 'detail-section' }, [el('h2', { text: label }), list]);
   const links = projectLinks(p, t, null);
-  main.replaceChildren(
+  main.replaceChildren(...[
     el('a', { class: 'back', href: './#projects', text: '← ' + t.back }),
     p.kicker ? el('div', { class: 'kicker', text: tr(p.kicker) }) : null,
     el('h1', { text: tr(p.title) }),
@@ -214,7 +216,7 @@ function renderDetail(t) {
     el('div', { class: 'keywords', text: t.keywords + ': ' + p.tags.join(' · ') }),
     d.note ? el('p', { class: 'meta note', text: tr(d.note) }) : null,
     links.childElementCount ? links : null,
-  );
+  ].filter(Boolean));
 }
 
 // Posters are light; the animated demos (2–4 MB) load only when asked for.

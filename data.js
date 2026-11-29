@@ -244,7 +244,7 @@ window.SITE = {
     {
       title: { en: 'MS in Earth and Environmental Engineering, Sustainable Energy track', zh: '地球与环境工程硕士，可持续能源方向' },
       role: { en: 'Columbia University · New York · GPA 3.95/4.0', zh: '哥伦比亚大学 · 纽约 · GPA 3.95/4.0' },
-      date: { en: 'May 2026', zh: '2026.05' },
+      date: { en: 'Oct 2026', zh: '2026.10' },
     },
     {
       title: { en: 'BSc in Environmental Science · ranked 1st of 46', zh: '环境科学理学学士 · 专业排名 1/46' },
